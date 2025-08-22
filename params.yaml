@@ -2,7 +2,7 @@ data_ingestion: # this is the name of stage not the name of the file
   test_size: 0.10
 
 model_building:
-  max_iter: 400
+  max_iter: 300
   penalty: 'l2'
 
 

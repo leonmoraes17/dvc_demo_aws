@@ -48,19 +48,19 @@ stages:
       size: 1081
     params:
       params.yaml:
-        model_building.max_iter: 400
+        model_building.max_iter: 300
         model_building.penalty: l2
     outs:
     - path: models/model.pkl
       hash: md5
-      md5: 02745f031be9c694a3c7321d4738779a
+      md5: fd32022e97bb4a262e351b834d98f563
       size: 836
   model_evaluation:
     cmd: python src/model/model_evaluation.py
     deps:
     - path: models/model.pkl
       hash: md5
-      md5: 02745f031be9c694a3c7321d4738779a
+      md5: fd32022e97bb4a262e351b834d98f563
       size: 836
     - path: src/model/model_evaluation.py
       hash: md5
