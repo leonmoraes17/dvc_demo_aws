@@ -1,0 +1,60 @@
+import pandas as pd
+import numpy as np
+import os
+
+df = pd.read_csv('https://raw.githubusercontent.com/araj2/customer-database/master/Ecommerce%20Customers.csv')
+
+df = df.iloc[:, 3:]
+
+df = df[df['Length of Membership'] > 1]
+
+df.drop(columns=['Avg. Session Length'],inplace=True)
+df.to_csv(os.path.join('data','customer.csv'))
+
+work in virtual enviroment. this example we r not doing it.
+
+step 1: git init
+step 2 : dvc init 
+3 : connect git repo to local repo : create git repo then in terminal : git remote add origin https://github.com/leonmoraes17/dvc-demo.git
+--origin is the name we giving our repo.
+4. add remote for dvc = dvc remote add -d myremote D:\Projects\temp_folder_dvc  ( temp_folder_dvc id the remote folder for storing data , this can be a s3 url as well )
+Go to dvc/config file and check if the remote is proper else update the path/Url 
+"
+['remote "myremote1"']
+    url = D:\Projects\temp_folder_dvc
+"
+
+5. now we create data_ingestion file and ran the python file and customer.csv was created in data folder
+5a. Since data files are not tracked in github we are going to track it using DVC , so we write the function
+dvc add data/customer.csv ==== this will add the csv for tracking 
+When we run this command two things happen
+a. dvc folder - CAche folder is created - customer.csv goes in stagin area and contains data of customer.csv.dvc  
+b. data folder now has customer.csv and customer.csv.dvc(meta data of customer.csv) and gitignore file is updated to ignore customer.csv file.
+
+6. git add . == this will add the data_ingestion file and customer.csv.dvc file. The customer.csv file is in gitignore file so wont be tracked
+7. git commit 
+8. dvc push
+8b. Git push origin master  ( 1st version is completed)
+So now v1.0 is completed
+
+Now we made some changes to data_ingestion file and updated the column filters and dropped one column and then ran the python file in terminal
+This has resulted in change in customers.csv file
+
+If you type dvc status , it will show there is update to customer.csv file, 
+
+9. dvc add data/customer.csv  . At this stage if you do git status you will also see customer.csv.dvc has been changed as the meta data is changed. 
+
+10. git add .
+
+11. dvc push and then git push origin master
+dvc push will create a second version of the data in the myremote folder. 
+
+git log --oneline will show all the commits with the hash number 
+
+now to go to first experiement : git checkout #number ( data_ingestion will be reversed where the code we wrote to drop columns will go away)
+However the customer.csv file will still be of the second version which doesnt not contain the columns we dropped. to reverse the customer.csv file we
+
+run command : dvc checkout 
+
+so now you can toggle between version. 
+
