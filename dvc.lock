@@ -1,0 +1,73 @@
+schema: '2.0'
+stages:
+  data_ingestion:
+    cmd: python src/data/data_ingestion.py
+    deps:
+    - path: src/data/data_ingestion.py
+      hash: md5
+      md5: b07a00836f55c46816729ec246101ca4
+      size: 1334
+    params:
+      params.yaml:
+        data_ingestion.test_size: 0.1
+    outs:
+    - path: data/raw
+      hash: md5
+      md5: accaecf84d5ef6aea8f0559b28c924a9.dir
+      size: 2966
+      nfiles: 2
+  data_preprocessing:
+    cmd: python src/data/data_preprocessing.py
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: accaecf84d5ef6aea8f0559b28c924a9.dir
+      size: 2966
+      nfiles: 2
+    - path: src/data/data_preprocessing.py
+      hash: md5
+      md5: ece0e1b9ece23a5b6bb3f33ce05bd5c4
+      size: 1382
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: a1382bb0e6b17d36bb47203b09a84e4f.dir
+      size: 3140
+      nfiles: 2
+  model_building:
+    cmd: python src/model/model_building.py
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: a1382bb0e6b17d36bb47203b09a84e4f.dir
+      size: 3140
+      nfiles: 2
+    - path: src/model/model_building.py
+      hash: md5
+      md5: 5c8f6d1137840f73ce488e4f4420b675
+      size: 1081
+    params:
+      params.yaml:
+        model_building.max_iter: 400
+        model_building.penalty: l2
+    outs:
+    - path: models/model.pkl
+      hash: md5
+      md5: 02745f031be9c694a3c7321d4738779a
+      size: 836
+  model_evaluation:
+    cmd: python src/model/model_evaluation.py
+    deps:
+    - path: models/model.pkl
+      hash: md5
+      md5: 02745f031be9c694a3c7321d4738779a
+      size: 836
+    - path: src/model/model_evaluation.py
+      hash: md5
+      md5: 95010b2da805aeac59c043a8bb420dbc
+      size: 1251
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: ab7caf79a9d4dce36abbdd06d1dd6eeb
+      size: 48
